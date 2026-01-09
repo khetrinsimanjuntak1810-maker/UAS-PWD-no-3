@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Hitung Gaji Karyawan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        
+        .form-container {
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .form-row {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-label {
+            width: 180px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 300px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .button-container {
+            padding: 15px 25px;
+            text-align: left;
+            background-color: #f9f9f9;
+        }
+        
+        .calculate-button {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .calculate-button:hover {
+            background-color: #3a5a8a;
+        }
+        
+        .result-container {
+            padding: 25px;
+            background-color: white;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-row {
+            margin-bottom: 10px;
+            display: flex;
+        }
+        
+        .result-label {
+            width: 200px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .result-value {
+            flex: 1;
+            color: #333;
+        }
+        
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .result-table th {
+            background-color: #f2f2f2;
+            text-align: left;
+            padding: 12px;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+        
+        .result-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        .input-column {
+            width: 60%;
+        }
+        
+        .output-column {
+            width: 40%;
+        }
+        
+        .input-example {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .output-result {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .output-line {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Bagian Header -->
+        <div class="header">
+            <h2>Hitung Gaji Karyawan</h2>
+        </div>
+        
+        <!-- Bagian Form Input -->
+        <div class="form-container">
+            <div class="form-row">
+                <div class="form-label">Gaji Pokok (Rp):</div>
+                <div>
+                    <input type="number" id="gajiPokok" class="form-input" placeholder="5000000">
+                    <div class="input-example">Contoh: 5000000</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-label">Jumlah Jam Lembur:</div>
+                <div>
+                    <input type="number" id="jamLembur" class="form-input" placeholder="20">
+                    <div class="input-example">Contoh: 20</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tombol Hitung -->
+        <div class="button-container">
+            <button class="calculate-button" onclick="hitungGaji()">Hitung Gaji</button>
+        </div>
+        
+        <!-- Bagian Output -->
+        <div class="result-container">
+            <div class="result-title">Hasil Perhitungan Gaji</div>
+            
+            <table class="result-table">
+                <tr>
+                    <th class="input-column">INPUTAN</th>
+                    <th class="output-column">OUTPUT</th>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="output-result">
+                            <div class="output-line">Hitung Gaji Karyawan</div>
+                            <div class="output-line">Gaji Pokok (Rp): [<span id="gajiPokokDisplay">5000000</span>]</div>
+                            <div class="output-line">Jumlah Jam Lembur: [<span id="jamLemburDisplay">20</span>]</div>
+                            <div class="output-line">[Hitung Gaji]</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="output-result">
+                            <div class="output-line" id="outputGajiPokok">Gaji Pokok: Rp 5.000.000</div>
+                            <div class="output-line" id="outputGajiLembur">Total Gaji Lembur: Rp 400.000</div>
+                            <div class="output-line" id="outputGajiKotor">Gaji Kotor: Rp 5.400.000</div>
+                            <div class="output-line" id="outputPajak">Pajak: Rp 540.000</div>
+                            <div class="output-line" id="outputGajiBersih">Gaji Bersih: Rp 4.860.000</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function hitungGaji() {
+            // Ambil nilai input
+            const gajiPokokInput = document.getElementById('gajiPokok');
+            const jamLemburInput = document.getElementById('jamLembur');
+            
+            // Konversi ke angka
+            const gajiPokok = parseFloat(gajiPokokInput.value) || 0;
+            const jamLembur = parseFloat(jamLemburInput.value) || 0;
+            
+            // Update tampilan input
+            document.getElementById('gajiPokokDisplay').textContent = gajiPokok.toLocaleString('id-ID');
+            document.getElementById('jamLemburDisplay').textContent = jamLembur.toLocaleString('id-ID');
+            
+            // Hitung gaji lembur
+            const upahLemburPerJam = 20000;
+            const totalGajiLembur = jamLembur * upahLemburPerJam;
+            
+            // Hitung gaji kotor
+            const gajiKotor = gajiPokok + totalGajiLembur;
+            
+            // Tentukan persentase pajak
+            let persenPajak;
+            if (gajiKotor < 5000000) {
+                persenPajak = 5;
+            } else if (gajiKotor <= 10000000) {
+                persenPajak = 10;
+            } else {
+                persenPajak = 15;
+            }
+            
+            // Hitung pajak
+            const pajakPenghasilan = gajiKotor * (persenPajak / 100);
+            
+            // Hitung gaji bersih
+            const gajiBersih = gajiKotor - pajakPenghasilan;
+            
+            // Format angka ke format Rupiah dengan titik sebagai pemisah ribuan
+            function formatRupiah(angka) {
+                return 'Rp ' + angka.toLocaleString('id-ID');
+            }
+            
+            // Update tampilan output
+            document.getElementById('outputGajiPokok').textContent = `Gaji Pokok: ${formatRupiah(gajiPokok)}`;
+            document.getElementById('outputGajiLembur').textContent = `Total Gaji Lembur: ${formatRupiah(totalGajiLembur)}`;
+            document.getElementById('outputGajiKotor').textContent = `Gaji Kotor: ${formatRupiah(gajiKotor)}`;
+            document.getElementById('outputPajak').textContent = `Pajak: ${formatRupiah(pajakPenghasilan)}`;
+            document.getElementById('outputGajiBersih').textContent = `Gaji Bersih: ${formatRupiah(gajiBersih)}`;
+        }
+        
+        // Inisialisasi dengan contoh data
+        window.onload = function() {
+            document.getElementById('gajiPokok').value = '5000000';
+            document.getElementById('jamLembur').value = '20';
+            hitungGaji();
+        };
+    </script>
+</body>
+</html>
